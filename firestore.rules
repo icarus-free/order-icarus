@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /menu_rooms/{docId} {
+      allow read, write: if true;
+    }
+    match /menu_room_images/{imageId} {
+      allow read, write: if true;
+    }
+  }
+}
